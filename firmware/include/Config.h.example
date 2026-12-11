@@ -1,0 +1,109 @@
+#pragma once
+
+#include <cstdint>
+
+// =============================================================================
+// Aquaculture IoT Control Suite - Hardware & Network Configuration Template
+// Copy this file to `firmware/include/Config.h` and fill in your local secrets.
+// NEVER commit real Wi-Fi passwords, production IPs, tokens, or client names.
+// =============================================================================
+
+namespace aqua::config {
+
+// --- Device & Pond Identity ---
+inline constexpr const char* DEVICE_ID = "ESP32-AQUA-01";
+inline constexpr const char* POND_ID   = "POND-01";
+
+// --- Wi-Fi Credentials (Placeholders Only) ---
+inline constexpr const char* WIFI_SSID     = "YOUR_WIFI_SSID";
+inline constexpr const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+
+// --- MQTT Broker Settings (Placeholders Only) ---
+inline constexpr const char* MQTT_BROKER   = "mqtt.example.local";
+inline constexpr uint16_t    MQTT_PORT     = 1883;
+inline constexpr const char* MQTT_USER     = "YOUR_MQTT_USER";
+inline constexpr const char* MQTT_PASSWORD = "YOUR_MQTT_PASSWORD";
+inline constexpr const char* MQTT_TOPIC_TELEMETRY = "aqua/POND-01/telemetry";
+inline constexpr const char* MQTT_TOPIC_STATUS    = "aqua/POND-01/status";
+inline constexpr const char* MQTT_TOPIC_CMD       = "aqua/POND-01/cmd";
+inline constexpr const char* MQTT_TOPIC_ALERT     = "aqua/POND-01/alert";
+
+// --- HTTP Fallback Endpoint (Placeholders Only) ---
+inline constexpr const char* HTTP_TELEMETRY_URL = "http://api.example.local:8000/api/v1/telemetry";
+inline constexpr const char* API_AUTH_TOKEN     = "YOUR_API_BEARER_TOKEN";
+
+// --- ST7920 GLCD (SPI) & EMI Guard Pins ---
+inline constexpr uint8_t  PIN_GLCD_CS          = 5;   // Pulled LOW 50us before relay switch
+inline constexpr uint8_t  PIN_GLCD_MOSI        = 23;
+inline constexpr uint8_t  PIN_GLCD_SCK         = 18;
+inline constexpr uint8_t  PIN_GLCD_RST         = 19;
+inline constexpr uint32_t GLCD_CS_GUARD_PRE_US = 50;  // Pre-switch CS hold low (us)
+inline constexpr uint32_t GLCD_EMI_SETTLE_MS   = 25;  // Post-switch coil EMI settle (ms)
+
+// --- External Hardware 555 Watchdog ---
+inline constexpr uint8_t  PIN_WDT_555_PULSE         = 4;
+inline constexpr uint32_t WDT_HEARTBEAT_INTERVAL_MS = 2000;
+
+// --- I2C Bus (DS3231 Precision RTC) ---
+inline constexpr uint8_t PIN_I2C_SDA = 21;
+inline constexpr uint8_t PIN_I2C_SCL = 22;
+
+// --- Dual Aerator Relays & Opto-Isolated AC Sense Inputs ---
+inline constexpr uint8_t PIN_RELAY_AERATOR_1    = 26;
+inline constexpr uint8_t PIN_RELAY_AERATOR_2    = 27;
+inline constexpr uint8_t PIN_AC_SENSE_AERATOR_1 = 34; // Input-only GPIO
+inline constexpr uint8_t PIN_AC_SENSE_AERATOR_2 = 35; // Input-only GPIO
+
+// --- Fish Feeder Auger Relay & HX711 Load Cell ---
+inline constexpr uint8_t PIN_RELAY_FEEDER_AUGER = 25;
+inline constexpr uint8_t PIN_LOADCELL_DOUT      = 36; // Input-only GPIO (VP)
+inline constexpr uint8_t PIN_LOADCELL_SCK       = 13;
+
+// --- RS485 Modbus RTU (Serial2) ---
+inline constexpr uint8_t  PIN_RS485_RX        = 16;
+inline constexpr uint8_t  PIN_RS485_TX        = 17;
+inline constexpr uint8_t  PIN_RS485_DE_RE     = 2;
+inline constexpr uint32_t RS485_BAUD_RATE     = 9600;
+inline constexpr uint8_t  MODBUS_SLAVE_WQ     = 1;   // Water Quality Multi-Probe
+inline constexpr uint8_t  MODBUS_SLAVE_LUX    = 2;   // Ambient Lux Pyranometer
+
+// --- EC & pH Dosing Relays ---
+inline constexpr uint8_t PIN_RELAY_EC_DOSING  = 32;
+inline constexpr uint8_t PIN_RELAY_PH_DOWN    = 33;
+inline constexpr uint8_t PIN_RELAY_FERT_AUX   = 14;  // Mixing / Auxiliary dosing valve
+
+// --- Aerator Control & Safety Defaults ---
+inline constexpr double AERATOR_MANUAL_TIMEOUT_SEC     = 7200.0; // 120 minutes
+inline constexpr double AERATOR_PHASE_LOSS_SEC         = 15.0;   // 15s AC feedback fault
+inline constexpr uint16_t AERATOR_TIMER_START_MIN      = 1320;   // 22:00
+inline constexpr uint16_t AERATOR_TIMER_END_MIN        = 300;    // 05:00
+inline constexpr double AERATOR_LUX_ON_THRESHOLD       = 150.0;
+inline constexpr double AERATOR_LUX_OFF_THRESHOLD      = 300.0;
+inline constexpr double AERATOR_DO_MIN_MG_L            = 4.5;
+inline constexpr double AERATOR_DO_TARGET_MG_L         = 6.0;
+inline constexpr double AERATOR_NH3_MAX_MG_L           = 0.05;
+inline constexpr double AERATOR_NH3_SAFE_MG_L          = 0.02;
+
+// --- Boot Recovery Periodic Cycle Defaults ---
+inline constexpr uint32_t CYCLE_DEFAULT_ON_SEC         = 1800;   // 30 min ON
+inline constexpr uint32_t CYCLE_DEFAULT_OFF_SEC        = 1800;   // 30 min OFF
+
+// --- Fertigation Pulse & Hysteresis Defaults ---
+inline constexpr uint32_t FERT_PULSE_DURATION_MS       = 5000;
+inline constexpr uint32_t FERT_COOLDOWN_MS             = 30000;  // 30s inter-pulse cooldown
+inline constexpr double   FERT_EC_MIN_MS_CM            = 1.0;
+inline constexpr double   FERT_EC_MAX_MS_CM            = 2.5;
+inline constexpr double   FERT_PH_MIN                  = 6.8;
+inline constexpr double   FERT_PH_MAX                  = 8.0;
+
+// --- Feeder Safety Defaults ---
+inline constexpr double FEEDER_LOW_WEIGHT_KG           = 100.0;
+inline constexpr double FEEDER_MIN_DISPENSE_RATIO      = 0.90;   // 90% verified dispense
+
+// --- Polling & Telemetry Intervals ---
+inline constexpr uint32_t SENSOR_POLL_INTERVAL_MS      = 1000;
+inline constexpr uint32_t CONTROL_LOOP_INTERVAL_MS     = 500;
+inline constexpr uint32_t TELEMETRY_PUBLISH_MS         = 5000;
+inline constexpr uint32_t GLCD_REFRESH_INTERVAL_MS     = 1000;
+
+} // namespace aqua::config
